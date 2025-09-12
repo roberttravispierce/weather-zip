@@ -1,12 +1,11 @@
 class ForecastsController < ApplicationController
-
   def index
     # Display search form
   end
 
   def show
     if params[:location].blank?
-      redirect_to root_path, alert: t('errors.location_required')
+      redirect_to root_path, alert: t("errors.location_required")
       return
     end
 
@@ -22,9 +21,9 @@ class ForecastsController < ApplicationController
       format.turbo_stream
     end
   rescue WeatherApiService::InvalidLocationError => e
-    redirect_to root_path, alert: t('errors.invalid_location')
+    redirect_to root_path, alert: t("errors.invalid_location")
   rescue WeatherApiService::ApiError => e
-    redirect_to root_path, alert: t('errors.weather_service_unavailable')
+    redirect_to root_path, alert: t("errors.weather_service_unavailable")
   end
 
 

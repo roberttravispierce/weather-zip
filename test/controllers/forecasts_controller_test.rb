@@ -1,6 +1,11 @@
 require "test_helper"
 
 class ForecastsControllerTest < ActionDispatch::IntegrationTest
+  setup do
+    # Stub the API key for tests
+    ENV["WEATHER_API_KEY"] = "test_api_key"
+  end
+
   test "should get index" do
     get root_url
     assert_response :success

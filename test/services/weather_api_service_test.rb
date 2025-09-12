@@ -2,6 +2,8 @@ require "test_helper"
 
 class WeatherApiServiceTest < ActiveSupport::TestCase
   setup do
+    # Stub the API key for tests
+    ENV["WEATHER_API_KEY"] = "test_api_key"
     @service = WeatherApiService.new
   end
 
