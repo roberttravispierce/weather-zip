@@ -1,0 +1,72 @@
+<turbo-frame id="forecast">
+  <div class="bg-white rounded-lg shadow-xl p-6 mt-6">
+    <div class="flex justify-between items-start mb-2">
+      <div>
+        <h2 class="text-3xl font-bold text-blue-900">
+            <%= link_to @weather_data[:location],
+            "https://maps.apple.com/?q=#{CGI.escape(@weather_data[:location])}",
+            class: "text-blue-600 hover:text-blue-800 hover:underline",
+            target: "_blank" %>
+        </h2>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 gap-4">
+      <div>
+        <div class="text-4xl font-bold text-blue-600">
+          <%= @weather_data[:current_temp].round %>°F
+        </div>
+        <p class="text-gray-600"><%= @weather_data[:description] %></p>
+      </div>
+
+      <div class="text-sm space-y-1">
+        <p><%= t('weather.feels_like', temp: @weather_data[:feels_like].round) %></p>
+        <p><%= t('weather.high_low', high: @weather_data[:high_temp].round, low: @weather_data[:low_temp].round) %></p>
+        <p><%= t('weather.humidity', percent: @weather_data[:humidity]) %></p>
+      </div>
+    </div>
+    <% if @weather_data[:forecast]&.any? %>
+      <div class="mt-2">
+        <details class="group" data-controller="forecast-toggle" data-action="toggle->forecast-toggle#toggle">
+          <summary class="cursor-pointer list-none hover:bg-gray-100 -ml-3 rounded-lg transition-colors">
+            <div class="flex items-center justify-between p-3">
+              <h3 class="text-sm text-blue-400" data-forecast-toggle-target="text"><%= t('weather.hourly_forecast') %></h3>
+              <svg class="w-4 h-4 text-gray-400 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </div>
+          </summary>
+          <div class="mt-1 space-y-1">
+            <% @weather_data[:forecast].first(12).each do |hour| %>
+              <div class="flex items-center justify-between bg-gray-50 rounded-lg p-2">
+                <div class="flex items-center space-x-3">
+                  <div class="text-xs font-medium text-gray-700 w-14"><%= hour[:time] %></div>
+                  <div class="text-xs text-gray-600"><%= hour[:description] %></div>
+                </div>
+                <div class="text-xs font-bold text-blue-600"><%= hour[:temp] %>°F</div>
+              </div>
+            <% end %>
+          </div>
+        </details>
+      </div>
+    <% end %>
+    <div class="mt-2">
+      <% if @weather_data[:region].present? %>
+        <div class="mt-4 text-sm italic text-gray-500">
+          <%= @weather_data[:region] %>, <%= @weather_data[:country] %>
+        </div>
+      <% end %>
+      <div>
+        <div class="text-xs italic text-gray-500">
+          <% Time.use_zone(@weather_data[:timezone]) do %>
+            <%= Time.current.strftime("%-m/%-d/%y - %H:%M") %>
+          <% end %>
+          <span class="mx-1">|</span>
+          <span class="<%= @from_cache ? 'text-yellow-600' : 'text-green-600' %>">
+          <%= @from_cache ? t('weather.from_cache') : t('weather.live') %>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</turbo-frame>
