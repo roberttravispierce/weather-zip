@@ -58,7 +58,7 @@ Rails.application.configure do
   # config.action_mailer.raise_delivery_errors = false
 
   # Set host to be used by links generated in mailer templates.
-  config.action_mailer.default_url_options = { host: ENV.fetch("APPLICATION_HOST", "weatherzip.com") }
+  config.action_mailer.default_url_options = { host: ENV.fetch("APPLICATION_HOST", "weatherzip.app") }
 
   # Specify outgoing SMTP server. Remember to add smtp/* credentials via rails credentials:edit.
   # config.action_mailer.smtp_settings = {
@@ -81,9 +81,9 @@ Rails.application.configure do
 
   # Enable DNS rebinding protection and other `Host` header attacks.
   config.hosts = [
-    "weatherzip.com",
-    "www.weatherzip.com",
-    "staging.weatherzip.com",
+    "weatherzip.app",
+    "www.weatherzip.app",
+    "staging.weatherzip.app",
     "weatherzip-staging.herokuapp.com",
     "weatherzip-production.herokuapp.com",
     /.*\.herokuapp\.com/

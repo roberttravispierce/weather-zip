@@ -19,5 +19,5 @@ This was the abbreviated planning doc I used for implementing and deploying the 
 - [x] Implement MVP (no UI)
 - [x] Add basic UI
 - [x] Enhance UI with additional features (Note: at this point, about 3.5 hrs into the coding, the app met the basic functional criteria)
-- [ ] Prep for staging/production deploy
+- [x] Prep for staging/production deploy
 - [ ] Documentation
