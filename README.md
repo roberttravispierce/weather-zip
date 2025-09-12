@@ -1,6 +1,8 @@
 # WeatherZip Production Rails Application
 
-## Built for a Coding Assignment
+## Built for a Rails Coding Assignment
+
+<img width="650" height="1325" alt="Image" src="https://github.com/user-attachments/assets/4b7245dd-27ab-4eef-83de-44890a418270" />
 
 ## General Plan:
 - [x] Install Rails 8
