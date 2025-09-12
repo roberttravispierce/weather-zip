@@ -28,4 +28,53 @@
 #       enabled: "ON"
 
 en:
-  hello: "Hello world"
+  app:
+    name: "WeatherZip"
+    first_name: "Weather"
+    second_name: "Zip"
+    tagline: "How's the weather there?"
+    title: "WeatherZip - Instant Weather Forecasts"
+
+  forecast:
+    index:
+      enter_location: "Enter the Location"
+      location_placeholder: "ZIP code, city or address"
+      get_forecast_button: "Get the Forecast"
+
+  weather:
+    current_conditions: "Current Conditions"
+    feels_like: "Feels like %{temp}°F"
+    humidity: "Humidity: %{percent}%"
+    forecast_for: "Forecast for %{location}"
+    high_low: "H: %{high}° L: %{low}°"
+    from_cache: "Cached"
+    live: "Live"
+    updated_at: "Last updated: %{time}"
+    google_maps_link: "Open in Google Maps"
+    hourly_forecast: "Show 12-Hour Forecast"
+    hide_hourly_forecast: "Hide 12-Hour Forecast"
+
+  errors:
+    location_required: "Location parameter is required"
+    invalid_location: "Invalid location"
+    weather_service_unavailable: "Weather service temporarily unavailable"
+    internal_server_error: "Internal server error"
+    rate_limit_exceeded: "Rate limit exceeded. Please try again later."
+
+  health:
+    status_ok: "ok"
+    status_error: "error"
+    database: "Database"
+    cache: "Cache"
+    weather_api: "Weather API"
+    configured: "configured"
+    missing_key: "missing_key"
+
+  api:
+    version: "v1"
+    success: "success"
+    error: "error"
+
+  footer:
+    description: "This is an example of a minimal Ruby on Rails 8 app. See %{link} for details and code."
+    github_link_text: "github.com/roberttravispierce/weather-zip"
