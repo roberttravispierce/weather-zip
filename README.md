@@ -6,8 +6,8 @@
 - [x] Install Rails 8
 - [x] Setup gems and environment
 - [x] Configure Application and database
-- [ ] Setup testing
-- [ ] Setup WeatherAPI service
+- [x] Setup testing
+- [x] Setup WeatherAPI service
 - [ ] Implement MVP (no UI)
 - [ ] Add basic UI
 - [ ] Enhance and document
